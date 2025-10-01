@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Funcionários</title>
+</head>
+<link rel="stylesheet" href="../static/style.css">
+<body>
+    <h1>Funcionários cadastrados</h1>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for funcionario in funcionarios %}
+            <tr>
+                <td>{{ funcionario.nome }}</td>
+                <td>{{ funcionario.matricula }}</td>
+                <td>{{ funcionario.email }}</td>
+                <td>
+                    <form action="/remover" method="POST" style="display:inline;">
+                        <input type="hidden" name="nome" value="{{ funcionario.nome }}">
+                        <button type="submit">Remover</button>
+                    </form>
+                    
+                    <form action="/atualizar" method="POST" style="display:inline;">
+                        <input type="hidden" name="nome_antigo" value="{{ funcionario.nome }}">
+                        Novo nome: <input type="text" name="novo_nome" required>
+                        Nova matrícula: <input type="text" name="nova_matricula" required>
+                        Novo email: <input type="email" name="novo_email" required>
+                        Nova senha: <input type="password" name="nova_senha" required>
+                        <button type="submit">Atualizar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Cadastrar novo funcionário</h2>
+    <form action="/cadastrar" method="POST">
+        Nome: <input type="text" name="nome" required><br>
+        Matrícula: <input type="text" name="matricula" required><br>
+        Email: <input type="email" name="email" required><br>
+        Senha: <input type="password" name="senha" required><br>
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <br>
+    <a href="/logout">Sair</a>
+</body>
+</html>

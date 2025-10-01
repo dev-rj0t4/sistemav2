@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Funcionários</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Gerenciamento de Funcionários</h1>
+
+        <section>
+            <h2>Cadastrar Funcionário</h2>
+            <form method="POST" action="/cadastrar">
+                <input type="text" name="nome" placeholder="Nome" required>
+                <input type="text" name="matricula" placeholder="Matrícula" required>
+                <input type="email" name="email" placeholder="E-mail" required>
+                <input type="password" name="senha" placeholder="Senha" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Buscar Funcionário</h2>
+            <form method="GET" action="/buscar">
+                <input type="text" name="nome" placeholder="Nome do funcionário" required>
+                <button type="submit">Buscar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Atualizar Funcionário</h2>
+            <form method="POST" action="/atualizar">
+                <input type="text" name="nome_antigo" placeholder="Nome atual" required>
+                <input type="text" name="novo_nome" placeholder="Novo Nome">
+                <input type="text" name="nova_matricula" placeholder="Nova Matrícula">
+                <input type="email" name="novo_email" placeholder="Novo E-mail">
+                <input type="password" name="nova_senha" placeholder="Nova Senha">
+                <button type="submit">Atualizar</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Remover Funcionário</h2>
+            <form method="POST" action="/remover">
+                <input type="text" name="nome" placeholder="Nome do funcionário" required>
+                <button type="submit" class="danger">Remover</button>
+            </form>
+        </section>
+    </div>
+
+     <div class="container">
+        <h1>Funcionários Cadastrados</h1>
+
+        {% if funcionarios %}
+        <table border="1" cellpadding="8" cellspacing="0">
+            <tr>
+                <th>Nome</th>
+                <th>Matrícula</th>
+                <th>Email</th>
+            </tr>
+            {% for f in funcionarios %}
+            <tr>
+                <td>{{ f.nome }}</td>
+                <td>{{ f.matricula }}</td>
+                <td>{{ f.email }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>Nenhum funcionário cadastrado ainda.</p>
+        {% endif %}
+
+        <br>
+        <a href="/">Voltar</a>
+    </div>
+
+</body>
+</html>
